@@ -32,14 +32,14 @@ load_dotenv(override=True)
 # ------------------------------------------------------------
 
 client = OpenAI(
-    api_key=os.environ.get("OPENAI_API_KEY"),
-    base_url="https://nrp-nautilus.io",
+    base_url="https://ellm.nrp-nautilus.io/v1",
+      
 )
 
 MODEL_NAME = "gpt-oss"
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 
-NEWS_PATH = "news111.csv"
+NEWS_PATH = "news.csv"
 IMPACTS_PATH = "historical_impacts_values-version2.csv"
 OUTPUT_PRED_CSV = "rag_predictions.csv"
 
