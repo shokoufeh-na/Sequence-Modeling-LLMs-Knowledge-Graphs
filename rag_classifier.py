@@ -4,14 +4,20 @@
 # Vector DB: FAISS | Embeddings: all-MiniLM-L6-v2 | LLM: gpt-oss
 # ============================================================
 
+import os
+
+os.environ["USE_TF"] = "0"
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
+
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime as dt
 import json
-import os
 import re
 import time
 from dotenv import load_dotenv
-import faiss
 import numpy as np
 import pandas as pd
 from openai import OpenAI
@@ -24,6 +30,7 @@ from sklearn.metrics import (
     confusion_matrix,
     precision_recall_fscore_support,
 )
+import faiss
 
 load_dotenv(override=True)
 
