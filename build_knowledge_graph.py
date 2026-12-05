@@ -24,12 +24,12 @@ load_dotenv(override=True)
 # ------------------------------------------------------------
 
 client = OpenAI(
-    api_key=os.environ.get("OPENAI_API_KEY"),
+    # api_key=os.environ.get("OPENAI_API_KEY"),
     base_url="https://nrp-nautilus.io",
 )
 
 MODEL_NAME = "gpt-oss"
-NEWS_PATH = "news111.csv"
+NEWS_PATH = "news.csv"
 IMPACTS_PATH = "historical_impacts_values-version2.csv"
 
 OUTPUT_TTL = "gild_financial_kg.ttl"
