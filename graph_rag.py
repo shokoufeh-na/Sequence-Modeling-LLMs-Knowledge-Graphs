@@ -243,7 +243,7 @@ def answer_question_with_graphrag(g: Graph, FIN: Namespace, question: str):
             {"role": "user", "content": full_prompt},
         ],
         temperature=0.0,
-        max_tokens=700,
+        max_tokens=1500,
         reasoning_effort="low",
     )
     msg = response.choices[0].message

@@ -1,0 +1,123 @@
+Loaded Knowledge Graph from gild_financial_kg.ttl (333 triples, namespace='http://example.org')
+
+===========================================================================
+QUESTION: Which company developed Remdesivir (Veklury), what clinical or regulatory events involving this drug were reported in the news, and what market impact (IIS) was associated with those events?
+===========================================================================
+[Step 2] Extracted Entities & Intent: {'company': 'GILD', 'products': ['Remdesivir', 'Veklury'], 'intent': 'product_multihop'}
+[Steps 3-4] Retrieved 15 multi-hop graph paths across 15 news articles.
+
+--- Retrieved Graph Context Preview (Top 5 Paths) ---
+- Graph Path (News_01 | 2020-05-06): (Company_GILD) -[fin:developsOrOffers]-> (Product_Remdesivir 'Remdesivir') <-[fin:relatesTo]- (Event_01 [Patent_Legal: Maximizing global Remdesivir supply amid patent loss threat]) <-[fin:reports]- (News_01) | (Event_01) -[fin:hasMarketImpact]-> (Impact_Pos_0 [IIS = +0])
+- Graph Path (News_02 | 2020-05-07): (Company_GILD) -[fin:developsOrOffers]-> (Product_Veklury 'Veklury') <-[fin:relatesTo]- (Event_02 [FDA_Approval: Veklury approved in Japan for severe COVID]) <-[fin:reports]- (News_02) | (Event_02) -[fin:hasMarketImpact]-> (Impact_Pos_0 [IIS = +0])
+- Graph Path (News_03 | 2020-05-08): (Company_GILD) -[fin:developsOrOffers]-> (Product_Remdesivir 'Remdesivir') <-[fin:relatesTo]- (Event_03 [Clinical_Trial: Enrolling 1K+ patients in combo trial]) <-[fin:reports]- (News_03) | (Event_03) -[fin:hasMarketImpact]-> (Impact_Pos_0 [IIS = +0])
+- Graph Path (News_04 | 2020-05-11): (Company_GILD) -[fin:developsOrOffers]-> (Product_Remdesivir 'Remdesivir') <-[fin:relatesTo]- (Event_04 [Pricing_Commercial: Gilead donates remdesivir shipments to US patients]) <-[fin:reports]- (News_04) | (Event_04) -[fin:hasMarketImpact]-> (Impact_Pos_0 [IIS = +0])
+- Graph Path (News_05 | 2020-05-12): (Company_GILD) -[fin:developsOrOffers]-> (Product_Remdesivir 'Remdesivir') <-[fin:relatesTo]- (Event_05 [Generic_Competition: Mylan can produce Remdesivir in 127 LMICs]) <-[fin:reports]- (News_05) | (Event_05) -[fin:hasMarketImpact]-> (Impact_Neg_1 [IIS = -1])
+
+--- GraphRAG Answer (gpt-oss) ---
+**Company that developed Remdesivir (branded Veklury)**  
+- **Gilead Sciences (Company_GILD)** – the knowledge‑graph shows the relationship `Company_GILD –[fin:developsOrOffers]-> Product_Remdesivir ‘Remdesivir’` (also branded Veklury) in every path.
+
+**Clinical and regulatory events reported in the news, with their associated Impact‑IIS scores**
+
+| News ID (Date) | Event (type) | Brief description (as given in the graph) | Market‑impact IIS |
+|----------------|--------------|--------------------------------------------|-------------------|
+| **News_02** (2020‑05‑07) | **FDA_Approval** | *Veklury approved in Japan for severe COVID‑19 patients* (Event_02) | **+0** (Impact_Pos_0) |
+| **News_03** (2020‑05‑08) | **Clinical_Trial** | *Enrolling >1,000 patients in a remdesivir + baricitinib combination trial* (Event_03) | **+0** (Impact_Pos_0) |
+| **News_04** (2020‑05‑11) | **Pricing_Commercial** | *Gilead donates remdesivir shipments to U.S. hospitalized patients* (Event_04) | **+0** (Impact_Pos_0) |
+| **News_05** (2020‑05‑12) | **Generic_Competition** | *Mylan granted rights to manufacture/distribute remdesivir in 127 low‑ and middle‑income countries* (Event_05) | **‑1** (Impact_Neg_1) |
+| **News_06** (2020‑05‑13) | **Clinical_Trial** | *Results from remdesivir trials expected in a few weeks* (Event_06) | **+0** (Impact_Pos_0) |
+| **News_07** (2020‑05‑14) | **Clinical_Trial** | *No data disclosed for remdesivir trial in France (DISCOVERY trial)* (Event_07) | **‑1** (Impact_Neg_1) |
+| **News_08** (2020‑05‑18) | **Pricing_Commercial** | *Gilead plans to give away 1.5 M doses for free; little revenue expected* (Event_08) | **‑1** (Impact_Neg_1) |
+| **News_10** (2020‑05‑22) | **Clinical_Trial** | *Remdesivir most beneficial for severe hospitalized patients requiring supplemental oxygen* (Event_10) | **+0** (Impact_Pos_0) |
+| **News_11** (2020‑05‑26) | **FDA_Approval** | *UK approves remdesivir for certain COVID‑19 patients* (Event_11) | **+0** (Impact_Pos_0) |
+| **News_12** (2020‑05‑28) | **Generic_Competition** | *Potential need for licensing; profit could decline if remdesivir is ramped up* (Event_12) | **+0** (Impact_Pos_0) |
+| **News_14** (2020‑06‑01) | **Generic_Competition** | *Mylan’s Pakistan partner AGP to sell remdesivir within two months* (Event_14) | **‑1** (Impact_Neg_1) |
+| **News_15** (2020‑06‑02) | **Clinical_Trial** | *Phase‑3 trial missed statistical significance (trend toward improvement but not significant)* (Event_15) | **+0** (Impact_Pos_0) |
+| **News_17** (2020‑06‑09) | **Clinical_Trial** | *Remdesivir slowed COVID‑19 disease progression in monkeys* (Event_17) | **+0** (Impact_Pos_0) |
+| **News_18** (2020‑06‑10) | **FDA_Approval** | *Singapore approves remdesivir for COVID‑19 treatment* (Event_18) | **+0** (Impact_Pos_0) |
+
+**Summary of market impact**
+
+- **Positive/neutral IIS (+0)**: Most regulatory approvals (Japan, UK, Singapore), many clinical‑trial updates, and the donation of doses were assessed as having no net negative or positive impact on Gilead’s market sentiment (IIS = +0).  
+- **Negative IIS (‑1)**: Events that introduced **generic competition** (Mylan licensing in LMICs, partnership in Pakistan) or indicated **limited commercial upside** (free‑giveaway of doses, lack of disclosed trial data) were each assigned a negative market‑impact score (IIS = ‑1).
+
+Thus, Gilead Sciences is the developer of Remdesivir/Veklury, and the news items above capture the key clinical and regulatory milestones together with the corresponding market‑impact (IIS) scores derived from the knowledge‑graph.
+
+[Supporting News Sources Cited]: ['News_01', 'News_02', 'News_03', 'News_04', 'News_05', 'News_06', 'News_07', 'News_08', 'News_10', 'News_11', 'News_12', 'News_14', 'News_15', 'News_17', 'News_18']
+
+===========================================================================
+QUESTION: Which Gilead Sciences products and business or clinical events were associated with a negative market impact (IIS = -1), and which specific news articles reported them?
+===========================================================================
+[Step 2] Extracted Entities & Intent: {'company': 'GILD', 'products': [], 'intent': 'negative_impact_multihop'}
+[Steps 3-4] Retrieved 6 multi-hop graph paths across 5 news articles.
+
+--- Retrieved Graph Context Preview (Top 5 Paths) ---
+- Graph Path (News_05 | 2020-05-12): (Company_GILD) -[fin:developsOrOffers]-> (Product_Remdesivir 'Remdesivir') <-[fin:relatesTo]- (Event_05 [Generic_Competition: Mylan can produce Remdesivir in 127 LMICs]) <-[fin:reports]- (News_05) | (Event_05) -[fin:hasMarketImpact]-> (Impact_Neg_1 [IIS = -1])
+- Graph Path (News_07 | 2020-05-14): (Company_GILD) -[fin:developsOrOffers]-> (Product_Remdesivir 'Remdesivir') <-[fin:relatesTo]- (Event_07 [Clinical_Trial: No data disclosed for remdesivir trial]) <-[fin:reports]- (News_07) | (Event_07) -[fin:hasMarketImpact]-> (Impact_Neg_1 [IIS = -1])
+- Graph Path (News_08 | 2020-05-18): (Company_GILD) -[fin:developsOrOffers]-> (Product_Remdesivir 'Remdesivir') <-[fin:relatesTo]- (Event_08 [Pricing_Commercial: Remdesivir free giveaway, no revenue expected]) <-[fin:reports]- (News_08) | (Event_08) -[fin:hasMarketImpact]-> (Impact_Neg_1 [IIS = -1])
+- Graph Path (News_13 | 2020-05-29): (Company_GILD) -[fin:developsOrOffers]-> (Product_Azacitidine 'Azacitidine') <-[fin:relatesTo]- (Event_13 [Clinical_Trial: Updated Phase 1b trial results for combo therapy]) <-[fin:reports]- (News_13) | (Event_13) -[fin:hasMarketImpact]-> (Impact_Neg_1 [IIS = -1])
+- Graph Path (News_13 | 2020-05-29): (Company_GILD) -[fin:developsOrOffers]-> (Product_Magrolimab 'Magrolimab') <-[fin:relatesTo]- (Event_13 [Clinical_Trial: Updated Phase 1b trial results for combo therapy]) <-[fin:reports]- (News_13) | (Event_13) -[fin:hasMarketImpact]-> (Impact_Neg_1 [IIS = -1])
+
+--- GraphRAG Answer (gpt-oss) ---
+**Gilead Sciences – Products / Events that carried a negative market‑impact rating (IIS = ‑1) and the news articles that reported them**
+
+| Gilead product | Business‑ or clinical‑event (as recorded in the KG) | News article that reported the event (date) | IIS rating |
+|----------------|---------------------------------------------------|---------------------------------------------|------------|
+| **Remdesivir** | *Generic‑competition* – Mylan granted rights to manufacture and distribute Remdesivir in 127 low‑ and middle‑income countries (including India) | **News 05** – 2020‑05‑12 “Under the terms of the license agreement … Mylan has rights to manufacture and distribute Remdesivir in 127 LMICs” | –1 |
+| **Remdesivir** | *Clinical‑trial update* – No data disclosed for the DISCOVERY trial of Remdesivir (France) | **News 07** – 2020‑05‑14 “#COVID19 No data disclosed for #remdesivir … in the DISCOVERY trial in France.” | –1 |
+| **Remdesivirus** | *Pricing / commercial* – Gilead plans to give away 1.5 M doses for free; no revenue expected | **News 08** – 2020‑05‑18 “RBC analyst … Remdesivir is unlikely to yield monetary results … planning to give away 1.5 M doses for free.” | –1 |
+| **Remdesivir** | *Generic‑competition* – Mylan’s partner (AGP) to sell Remdesivir in Pakistan within two months | **News 14** – 2020‑06‑01 “Mylan’s Pakistan partner AGP to sell Remdesivir to treat Covid‑19 within two months.” | –1 |
+| **Azacitidine** | *Clinical‑trial* – Updated Phase 1b results for the combo of Azacitidine + Magrolimab in higher‑risk myelodysplastic syndrome | **News 13** – 2020‑05‑29 “Gilead reports updated results from single‑arm, open‑label Phase 1b trial of Magrolimab in combo with Azacitidine …” | –1 |
+| **Magrolimab** | *Clinical‑trial* – Same Phase 1b combo‑therapy trial (Azacitidine + Magrolimab) mentioned above | **News 13** – 2020‑05‑29 (same article as for Azacitidine) | –1 |
+
+**How the answer is derived from the Knowledge Graph**
+
+1. The KG shows Gilead (Company_GILD) **developsOrOffers** each of the six products listed above.  
+2. Each product is linked via **relatesTo** to a specific Event node (Event 05, 07, 08, 13, 14).  
+3. Every Event node is connected to an **hasMarketImpact** relationship pointing to an Impact node with **IIS = –1** (Impact_Neg_1).  
+4. Each Event node is also linked to a **reports** relationship that points to the corresponding News article (News 05, 07, 08, 13, 14).  
+
+Thus, the only Gilead products and associated business/clinical events that carry a negative market‑impact score in the retrieved graph are the six rows shown above, and the exact news articles that reported them are the ones cited.
+
+[Supporting News Sources Cited]: ['News_05', 'News_07', 'News_08', 'News_13', 'News_14']
+
+===========================================================================
+QUESTION: What drug products does Gilead Sciences develop according to the knowledge graph, and how did the market react to events involving its non-Remdesivir therapies (such as Filgotinib, Baricitinib, or Magrolimab)?
+===========================================================================
+[Step 2] Extracted Entities & Intent: {'company': 'GILD', 'products': ['Remdesivir', 'Filgotinib', 'Baricitinib', 'Magrolimab'], 'intent': 'product_multihop'}
+[Steps 3-4] Retrieved 17 multi-hop graph paths across 16 news articles.
+
+--- Retrieved Graph Context Preview (Top 5 Paths) ---
+- Graph Path (News_01 | 2020-05-06): (Company_GILD) -[fin:developsOrOffers]-> (Product_Remdesivir 'Remdesivir') <-[fin:relatesTo]- (Event_01 [Patent_Legal: Maximizing global Remdesivir supply amid patent loss threat]) <-[fin:reports]- (News_01) | (Event_01) -[fin:hasMarketImpact]-> (Impact_Pos_0 [IIS = +0])
+- Graph Path (News_03 | 2020-05-08): (Company_GILD) -[fin:developsOrOffers]-> (Product_Baricitinib 'Baricitinib') <-[fin:relatesTo]- (Event_03 [Clinical_Trial: Enrolling 1K+ patients in combo trial]) <-[fin:reports]- (News_03) | (Event_03) -[fin:hasMarketImpact]-> (Impact_Pos_0 [IIS = +0])
+- Graph Path (News_03 | 2020-05-08): (Company_GILD) -[fin:developsOrOffers]-> (Product_Remdesivir 'Remdesivir') <-[fin:relatesTo]- (Event_03 [Clinical_Trial: Enrolling 1K+ patients in combo trial]) <-[fin:reports]- (News_03) | (Event_03) -[fin:hasMarketImpact]-> (Impact_Pos_0 [IIS = +0])
+- Graph Path (News_04 | 2020-05-11): (Company_GILD) -[fin:developsOrOffers]-> (Product_Remdesivir 'Remdesivir') <-[fin:relatesTo]- (Event_04 [Pricing_Commercial: Gilead donates remdesivir shipments to US patients]) <-[fin:reports]- (News_04) | (Event_04) -[fin:hasMarketImpact]-> (Impact_Pos_0 [IIS = +0])
+- Graph Path (News_05 | 2020-05-12): (Company_GILD) -[fin:developsOrOffers]-> (Product_Remdesivir 'Remdesivir') <-[fin:relatesTo]- (Event_05 [Generic_Competition: Mylan can produce Remdesivir in 127 LMICs]) <-[fin:reports]- (News_05) | (Event_05) -[fin:hasMarketImpact]-> (Impact_Neg_1 [IIS = -1])
+
+--- GraphRAG Answer (gpt-oss) ---
+**Gilead Sciences – drug products shown in the retrieved graph**
+
+| Product (entity) | How it appears in the graph |
+|------------------|-----------------------------|
+| **Remdesivir** | `(Company_GILD) –[fin:developsOrOffers]-> (Product_Remdesivir)` – appears in many events (News 01‑18). |
+| **Baricitinib** | `(Company_GILD) –[fin:developsOrOffers]-> (Product_Baricitinib)` – linked to Event 03 (clinical‑trial enrollment) (News 03). |
+| **Filgotinib** | `(Company_GILD) –[fin:developsOrOffers]-> (Product_Filgotinib)` – linked to Event 09 (Phase 2b/3 ulcerative‑colitis trial) (News 09). |
+| **Magrolimab** | `(Company_GILD) –[fin:developsOrOffers]-> (Product_Magrolimab)` – linked to Event 13 (Phase 1b combo‑therapy trial) (News 13). |
+
+**Market reaction to events that involve the *non‑Remdesivir* therapies**
+
+| Therapy | Event (graph) | News article (date) | Reported market impact (IIS) | Interpretation |
+|---------|---------------|---------------------|------------------------------|----------------|
+| **Baricitinib** | Clinical‑Trial: “Enrolling 1K+ patients in combo trial” (Event 03) | **News 03** – *2020‑05‑08* | **Impact_Pos_0** – IIS = +0 | The market showed a neutral reaction (no measurable positive or negative shift). |
+| **Filgotinib** | Clinical‑Trial: “Phase 2b/3 topline results for ulcerative colitis” (Event 09) | **News 09** – *2020‑05‑20* | **Impact_Pos_0** – IIS = +0 | Again a neutral market response; the announcement did not move the index. |
+| **Magrolimab** | Clinical‑Trial: “Updated Phase 1b trial results for combo therapy” (Event 13) | **News 13** – *2020‑05‑29* | **Impact_Neg_1** – IIS = ‑1 | The market reacted negatively, assigning a –1 IIS score, indicating a modest downside pressure on Gilead’s share sentiment. |
+
+**Summary**
+
+- The knowledge graph lists four Gilead‑developed products: **Remdesivir, Baricitinib, Filgotinib, and Magrolimab**.  
+- For the *non‑Remdesivir* drugs, the market was **neutral** for both **Baricitinib** (News 03, 2020‑05‑08) and **Filgotinib** (News 09, 2020‑05‑20), each carrying an IIS of **+0**.  
+- In contrast, the **Magrolimab** update (News 13, 2020‑05‑29) generated a **negative** market impact, reflected by an IIS of **‑1**.  
+
+These conclusions are drawn exclusively from the multi‑hop graph paths and the cited news articles.
+
+[Supporting News Sources Cited]: ['News_01', 'News_03', 'News_04', 'News_05', 'News_06', 'News_07', 'News_08', 'News_09', 'News_10', 'News_11', 'News_12', 'News_13', 'News_14', 'News_15', 'News_17', 'News_18']
