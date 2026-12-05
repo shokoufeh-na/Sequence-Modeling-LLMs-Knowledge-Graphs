@@ -1,0 +1,404 @@
+@prefix fin: <http://example.org> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fin: a owl:Ontology ;
+    rdfs:label "Gilead Sciences Financial & Regulatory Knowledge Graph" .
+
+fin:News_01 a fin:FinancialNews ;
+    rdfs:label "News_01" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "Gilead Works To 'Maximize Global Supply' Of Coronavirus Candidate Remdesivir Amid Threat Of Patent Loss"^^xsd:string ;
+    fin:publishedDate "2020-05-06"^^xsd:date ;
+    fin:reports fin:Event_01 .
+
+fin:News_02 a fin:FinancialNews ;
+    rdfs:label "News_02" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "Gilead Issues Press Release Highlighting Approval Of Veklury In Japan For Patients With Severe Coronavirus Infection"^^xsd:string ;
+    fin:publishedDate "2020-05-07"^^xsd:date ;
+    fin:reports fin:Event_02 .
+
+fin:News_03 a fin:FinancialNews ;
+    rdfs:label "News_03" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "UPDATE: NIAID Says Investigators Currently Expect Enrolling 1K+ Patients In Remdesivir Plus Baricitinib Trial"^^xsd:string ;
+    fin:publishedDate "2020-05-08"^^xsd:date ;
+    fin:reports fin:Event_03 .
+
+fin:News_04 a fin:FinancialNews ;
+    rdfs:label "News_04" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "HHS Announces Shipments of Donated Remdesivir for Hospitalized Patients With Covid-19 from a Donation by Gilead Sciences to the U.S. Which Was Finalized on May 3, 2020"^^xsd:string ;
+    fin:publishedDate "2020-05-11"^^xsd:date ;
+    fin:reports fin:Event_04 .
+
+fin:News_05 a fin:FinancialNews ;
+    rdfs:label "News_05" ;
+    fin:associatedWith fin:Impact_Neg_1 ;
+    fin:headlineText "UPDATE: Under The Terms Of The License Agreement Signed With Gilead, Mylan Has Rights To Manufacture And Distribute Remdesivir In 127 Low- And Middle-Income Countries, Including India."^^xsd:string ;
+    fin:publishedDate "2020-05-12"^^xsd:date ;
+    fin:reports fin:Event_05 .
+
+fin:News_06 a fin:FinancialNews ;
+    rdfs:label "News_06" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "Gilead Sees Some Results On Remdesivir In 'Few Weeks'"^^xsd:string ;
+    fin:publishedDate "2020-05-13"^^xsd:date ;
+    fin:reports fin:Event_06 .
+
+fin:News_07 a fin:FinancialNews ;
+    rdfs:label "News_07" ;
+    fin:associatedWith fin:Impact_Neg_1 ;
+    fin:headlineText "'#COVID19 No data disclosed for #remdesivir #hydroxychroloquine in the DISCOVERY trial in France.' -Tweet From Andy Biotech. BZ NOTE: Content In Tweet From ~2 Hours Ago"^^xsd:string ;
+    fin:publishedDate "2020-05-14"^^xsd:date ;
+    fin:reports fin:Event_07 .
+
+fin:News_08 a fin:FinancialNews ;
+    rdfs:label "News_08" ;
+    fin:associatedWith fin:Impact_Neg_1 ;
+    fin:headlineText "RBC Analyst Earlier Warned Gilead's Remdesivir Is Unlikely To Yield Monetary Results Co. Hoped, Notes Co. Planning To Give Away 1.5M Doses For Free"^^xsd:string ;
+    fin:publishedDate "2020-05-18"^^xsd:date ;
+    fin:reports fin:Event_08 .
+
+fin:News_09 a fin:FinancialNews ;
+    rdfs:label "News_09" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "Gilead, Galapagos Report Topline Results From Phase 2b/3 Trial Of Filgotinib In Moderate To Severe Active Ulcerative Colitis"^^xsd:string ;
+    fin:publishedDate "2020-05-20"^^xsd:date ;
+    fin:reports fin:Event_09 .
+
+fin:News_10 a fin:FinancialNews ;
+    rdfs:label "News_10" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "Investigators Found Remdesivir Was Most Beneficial for Hospitalized Patients With Severe Disease Requiring Supplemental Oxygen; Findings Less Conclusive in Other Patient Subgroups"^^xsd:string ;
+    fin:publishedDate "2020-05-22"^^xsd:date ;
+    fin:reports fin:Event_10 .
+
+fin:News_11 a fin:FinancialNews ;
+    rdfs:label "News_11" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "UK Clears Gilead's Remdesivir For Some Coronavirus Patients"^^xsd:string ;
+    fin:publishedDate "2020-05-26"^^xsd:date ;
+    fin:reports fin:Event_11 .
+
+fin:News_12 a fin:FinancialNews ;
+    rdfs:label "News_12" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "Tigress Financial's Ivan Feinseth Notes Many Co.'s Working To Produce Coronavirus Vaccines/Treatments; Says If Remdesivir Is Ramped Up, Gilead May Need To Work With Others To License And Produce It, And It May Not Be As Profitable"^^xsd:string ;
+    fin:publishedDate "2020-05-28"^^xsd:date ;
+    fin:reports fin:Event_12 .
+
+fin:News_13 a fin:FinancialNews ;
+    rdfs:label "News_13" ;
+    fin:associatedWith fin:Impact_Neg_1 ;
+    fin:headlineText "Gilead Reports Updated Results From Single-Arm, Open-Label Phase 1b Trial Of Magrolimab In Combo With Azacitidine In Previously Untreated Patients With Higher-Risk Myelodysplastic Syndrome"^^xsd:string ;
+    fin:publishedDate "2020-05-29"^^xsd:date ;
+    fin:reports fin:Event_13 .
+
+fin:News_14 a fin:FinancialNews ;
+    rdfs:label "News_14" ;
+    fin:associatedWith fin:Impact_Neg_1 ;
+    fin:headlineText "Mylan's Pakistan Partner AGP to Sell Remdesivir to Treat Covid-19 Within Two Months"^^xsd:string ;
+    fin:publishedDate "2020-06-01"^^xsd:date ;
+    fin:reports fin:Event_14 .
+
+fin:News_15 a fin:FinancialNews ;
+    rdfs:label "News_15" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "Gilead shares are trading lower on continued momentum after the company reported data from its Phase 3 Trial of Remdesivir showing odds of improvement in clinical status with 10-day course were trending toward but not reaching statistical significance."^^xsd:string ;
+    fin:publishedDate "2020-06-02"^^xsd:date ;
+    fin:reports fin:Event_15 .
+
+fin:News_16 a fin:FinancialNews ;
+    rdfs:label "News_16" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "Gilead Analyst: Coronavirus Drug, Arcus Collaboration Make Biopharma A Buy"^^xsd:string ;
+    fin:publishedDate "2020-06-03"^^xsd:date ;
+    fin:reports fin:Event_16 .
+
+fin:News_17 a fin:FinancialNews ;
+    rdfs:label "News_17" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "Gilead's Remdesivir Slows Disease Progression in Monkeys with COVID-19"^^xsd:string ;
+    fin:publishedDate "2020-06-09"^^xsd:date ;
+    fin:reports fin:Event_17 .
+
+fin:News_18 a fin:FinancialNews ;
+    rdfs:label "News_18" ;
+    fin:associatedWith fin:Impact_Pos_0 ;
+    fin:headlineText "Singapore Approves Gilead's Remdesivir as COVID-19 Treatment"^^xsd:string ;
+    fin:publishedDate "2020-06-10"^^xsd:date ;
+    fin:reports fin:Event_18 .
+
+fin:associatedWith a owl:ObjectProperty ;
+    rdfs:domain fin:FinancialNews ;
+    rdfs:range fin:MarketImpact .
+
+fin:companyName a owl:DatatypeProperty ;
+    rdfs:domain fin:Company ;
+    rdfs:range xsd:string .
+
+fin:developsOrOffers a owl:ObjectProperty ;
+    rdfs:domain fin:Company ;
+    rdfs:range fin:ProductOrService .
+
+fin:eventDescription a owl:DatatypeProperty ;
+    rdfs:domain fin:Event ;
+    rdfs:range xsd:string .
+
+fin:eventType a owl:DatatypeProperty ;
+    rdfs:domain fin:Event ;
+    rdfs:range xsd:string .
+
+fin:hasMarketImpact a owl:ObjectProperty ;
+    rdfs:domain fin:Event ;
+    rdfs:range fin:MarketImpact .
+
+fin:headlineText a owl:DatatypeProperty ;
+    rdfs:domain fin:FinancialNews ;
+    rdfs:range xsd:string .
+
+fin:iisScore a owl:DatatypeProperty ;
+    rdfs:domain fin:MarketImpact ;
+    rdfs:range xsd:integer .
+
+fin:impactDirection a owl:DatatypeProperty ;
+    rdfs:domain fin:MarketImpact ;
+    rdfs:range xsd:string .
+
+fin:involves a owl:ObjectProperty ;
+    rdfs:domain fin:Event ;
+    rdfs:range fin:Company .
+
+fin:productName a owl:DatatypeProperty ;
+    rdfs:domain fin:ProductOrService ;
+    rdfs:range xsd:string .
+
+fin:publishedDate a owl:DatatypeProperty ;
+    rdfs:domain fin:FinancialNews ;
+    rdfs:range xsd:date .
+
+fin:relatesTo a owl:ObjectProperty ;
+    rdfs:domain fin:Event ;
+    rdfs:range fin:ProductOrService .
+
+fin:reports a owl:ObjectProperty ;
+    rdfs:domain fin:FinancialNews ;
+    rdfs:range fin:Event .
+
+fin:ticker a owl:DatatypeProperty ;
+    rdfs:domain fin:Company ;
+    rdfs:range xsd:string .
+
+fin:Event_01 a fin:Event ;
+    rdfs:label "Patent_Legal: Maximizing global Remdesivir supply amid patent loss threat" ;
+    fin:eventDescription "Maximizing global Remdesivir supply amid patent loss threat"^^xsd:string ;
+    fin:eventType "Patent_Legal"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_02 a fin:Event ;
+    rdfs:label "FDA_Approval: Veklury approved in Japan for severe COVID" ;
+    fin:eventDescription "Veklury approved in Japan for severe COVID"^^xsd:string ;
+    fin:eventType "FDA_Approval"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Veklury .
+
+fin:Event_03 a fin:Event ;
+    rdfs:label "Clinical_Trial: Enrolling 1K+ patients in combo trial" ;
+    fin:eventDescription "Enrolling 1K+ patients in combo trial"^^xsd:string ;
+    fin:eventType "Clinical_Trial"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Baricitinib,
+        fin:Product_Remdesivir .
+
+fin:Event_04 a fin:Event ;
+    rdfs:label "Pricing_Commercial: Gilead donates remdesivir shipments to US patients" ;
+    fin:eventDescription "Gilead donates remdesivir shipments to US patients"^^xsd:string ;
+    fin:eventType "Pricing_Commercial"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_05 a fin:Event ;
+    rdfs:label "Generic_Competition: Mylan can produce Remdesivir in 127 LMICs" ;
+    fin:eventDescription "Mylan can produce Remdesivir in 127 LMICs"^^xsd:string ;
+    fin:eventType "Generic_Competition"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Neg_1 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_06 a fin:Event ;
+    rdfs:label "Clinical_Trial: Results expected in few weeks" ;
+    fin:eventDescription "Results expected in few weeks"^^xsd:string ;
+    fin:eventType "Clinical_Trial"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_07 a fin:Event ;
+    rdfs:label "Clinical_Trial: No data disclosed for remdesivir trial" ;
+    fin:eventDescription "No data disclosed for remdesivir trial"^^xsd:string ;
+    fin:eventType "Clinical_Trial"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Neg_1 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_08 a fin:Event ;
+    rdfs:label "Pricing_Commercial: Remdesivir free giveaway, no revenue expected" ;
+    fin:eventDescription "Remdesivir free giveaway, no revenue expected"^^xsd:string ;
+    fin:eventType "Pricing_Commercial"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Neg_1 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_09 a fin:Event ;
+    rdfs:label "Clinical_Trial: Phase 2b/3 topline results for ulcerative colitis" ;
+    fin:eventDescription "Phase 2b/3 topline results for ulcerative colitis"^^xsd:string ;
+    fin:eventType "Clinical_Trial"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Filgotinib .
+
+fin:Event_10 a fin:Event ;
+    rdfs:label "Clinical_Trial: Remdesivir most beneficial for severe patients" ;
+    fin:eventDescription "Remdesivir most beneficial for severe patients"^^xsd:string ;
+    fin:eventType "Clinical_Trial"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_11 a fin:Event ;
+    rdfs:label "FDA_Approval: UK approves Remdesivir for certain patients" ;
+    fin:eventDescription "UK approves Remdesivir for certain patients"^^xsd:string ;
+    fin:eventType "FDA_Approval"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_12 a fin:Event ;
+    rdfs:label "Generic_Competition: May need licensing, profit could decline" ;
+    fin:eventDescription "May need licensing, profit could decline"^^xsd:string ;
+    fin:eventType "Generic_Competition"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_13 a fin:Event ;
+    rdfs:label "Clinical_Trial: Updated Phase 1b trial results for combo therapy" ;
+    fin:eventDescription "Updated Phase 1b trial results for combo therapy"^^xsd:string ;
+    fin:eventType "Clinical_Trial"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Neg_1 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Azacitidine,
+        fin:Product_Magrolimab .
+
+fin:Event_14 a fin:Event ;
+    rdfs:label "Generic_Competition: Mylan partner to sell Remdesivir in Pakistan" ;
+    fin:eventDescription "Mylan partner to sell Remdesivir in Pakistan"^^xsd:string ;
+    fin:eventType "Generic_Competition"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Neg_1 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_15 a fin:Event ;
+    rdfs:label "Clinical_Trial: Phase 3 trial missed statistical significance" ;
+    fin:eventDescription "Phase 3 trial missed statistical significance"^^xsd:string ;
+    fin:eventType "Clinical_Trial"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_16 a fin:Event ;
+    rdfs:label "Clinical_Trial: Analyst cites coronavirus drug and Arcus tie‑up" ;
+    fin:eventDescription "Analyst cites coronavirus drug and Arcus tie‑up"^^xsd:string ;
+    fin:eventType "Clinical_Trial"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD .
+
+fin:Event_17 a fin:Event ;
+    rdfs:label "Clinical_Trial: Remdesivir slows COVID-19 progression in monkeys" ;
+    fin:eventDescription "Remdesivir slows COVID-19 progression in monkeys"^^xsd:string ;
+    fin:eventType "Clinical_Trial"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Event_18 a fin:Event ;
+    rdfs:label "FDA_Approval: Singapore approves Remdesivir for COVID-19" ;
+    fin:eventDescription "Singapore approves Remdesivir for COVID-19"^^xsd:string ;
+    fin:eventType "FDA_Approval"^^xsd:string ;
+    fin:hasMarketImpact fin:Impact_Pos_0 ;
+    fin:involves fin:Company_GILD ;
+    fin:relatesTo fin:Product_Remdesivir .
+
+fin:Product_Azacitidine a fin:ProductOrService ;
+    rdfs:label "Azacitidine" ;
+    fin:productName "Azacitidine"^^xsd:string .
+
+fin:Product_Baricitinib a fin:ProductOrService ;
+    rdfs:label "Baricitinib" ;
+    fin:productName "Baricitinib"^^xsd:string .
+
+fin:Product_Filgotinib a fin:ProductOrService ;
+    rdfs:label "Filgotinib" ;
+    fin:productName "Filgotinib"^^xsd:string .
+
+fin:Product_Magrolimab a fin:ProductOrService ;
+    rdfs:label "Magrolimab" ;
+    fin:productName "Magrolimab"^^xsd:string .
+
+fin:Product_Veklury a fin:ProductOrService ;
+    rdfs:label "Veklury" ;
+    fin:productName "Veklury"^^xsd:string .
+
+fin:Company a owl:Class ;
+    rdfs:label "Company" ;
+    rdfs:comment "A publicly traded pharmaceutical firm or competitor mentioned in financial news." .
+
+fin:MarketImpact a owl:Class ;
+    rdfs:label "MarketImpact" ;
+    rdfs:comment "The observed abnormal stock-market reaction (IIS score -3 to +3)." .
+
+fin:ProductOrService a owl:Class ;
+    rdfs:label "ProductOrService" ;
+    rdfs:comment "A commercial drug, therapeutic candidate, or treatment regimen." .
+
+fin:Impact_Neg_1 a fin:MarketImpact ;
+    rdfs:label "IIS -1 (Negative)" ;
+    fin:iisScore -1 ;
+    fin:impactDirection "Negative"^^xsd:string .
+
+fin:Product_Remdesivir a fin:ProductOrService ;
+    rdfs:label "Remdesivir" ;
+    fin:productName "Remdesivir"^^xsd:string .
+
+fin:Company_GILD a fin:Company ;
+    rdfs:label "Gilead Sciences (GILD)" ;
+    fin:companyName "Gilead Sciences"^^xsd:string ;
+    fin:developsOrOffers fin:Product_Azacitidine,
+        fin:Product_Baricitinib,
+        fin:Product_Filgotinib,
+        fin:Product_Magrolimab,
+        fin:Product_Remdesivir,
+        fin:Product_Veklury ;
+    fin:ticker "GILD"^^xsd:string .
+
+fin:FinancialNews a owl:Class ;
+    rdfs:label "FinancialNews" ;
+    rdfs:comment "A financial news article or headline record." .
+
+fin:Event a owl:Class ;
+    rdfs:label "Event" ;
+    rdfs:comment "A business, clinical trial, or regulatory milestone reported in the news." .
+
+fin:Impact_Pos_0 a fin:MarketImpact ;
+    rdfs:label "IIS +0 (Neutral)" ;
+    fin:iisScore 0 ;
+    fin:impactDirection "Neutral"^^xsd:string .
+

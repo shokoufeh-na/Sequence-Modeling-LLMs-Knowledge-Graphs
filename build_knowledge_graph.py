@@ -6,6 +6,7 @@
 
 import datetime as dt
 import json
+from json.tool import main
 import os
 import re
 from dotenv import load_dotenv
@@ -24,8 +25,8 @@ load_dotenv(override=True)
 # ------------------------------------------------------------
 
 client = OpenAI(
-    # api_key=os.environ.get("OPENAI_API_KEY"),
-    base_url="https://nrp-nautilus.io",
+    
+    base_url="https://ellm.nrp-nautilus.io/v1",
 )
 
 MODEL_NAME = "gpt-oss"
@@ -37,13 +38,14 @@ OUTPUT_SUBSET_CSV = "gild_selected_articles.csv"
 OUTPUT_PLOT = "gild_knowledge_graph.png"
 
 TARGET_TICKER = "GILD"
-NUM_ARTICLES = 18  # Focus on 15-20 relevant drug/regulatory articles
+NUM_ARTICLES = 18
 
 # ------------------------------------------------------------
 # 2. Select 15-20 Relevant GILD Drug & Regulatory Articles
 # ------------------------------------------------------------
 
 def select_gild_drug_articles(news_path: str, impacts_path: str, limit: int = 18) -> pd.DataFrame:
+    print("Loading datasets and selecting GILD drug/regulatory articles...")
     news_df = pd.read_csv(news_path)
     impacts_df = pd.read_csv(impacts_path)
 
@@ -64,7 +66,6 @@ def select_gild_drug_articles(news_path: str, impacts_path: str, limit: int = 18
     )
     news_df["headline"] = news_df["headline"].str.strip()
 
-    # Filter for narrow topic: antiviral drug development, clinical trials, and FDA regulatory events
     drug_keywords = (
         r"\b(?:fda|approve|approval|trial|phase\s*[123]|remdesivir|truvada|biktarvy|"
         r"harvoni|sovaldi|descovy|drug|antiviral|hiv|hepatitis|hcv|patent|generic)\b"
@@ -73,7 +74,6 @@ def select_gild_drug_articles(news_path: str, impacts_path: str, limit: int = 18
         news_df["headline"].str.contains(drug_keywords, case=False, regex=True, na=False)
     ].copy()
 
-    # Keep one representative article per trading date for clean graph alignment
     topic_df = topic_df.drop_duplicates(subset=["date"]).copy()
 
     impacts_df["date"] = impacts_df["date"].astype(str).str.strip().str.slice(0, 10)
@@ -81,7 +81,6 @@ def select_gild_drug_articles(news_path: str, impacts_path: str, limit: int = 18
     merged = merged.dropna(subset=["headline", "IIS"]).sort_values("date").reset_index(drop=True)
     merged["IIS"] = merged["IIS"].astype(int)
 
-    # Select a balanced sample of `limit` articles (including positive, neutral, and negative IIS)
     selected = merged.tail(limit).reset_index(drop=True)
     selected["article_id"] = [f"News_{i+1:02d}" for i in range(len(selected))]
     return selected
@@ -92,6 +91,7 @@ def select_gild_drug_articles(news_path: str, impacts_path: str, limit: int = 18
 
 FIN = Namespace("http://example.org")
 
+
 def initialize_owl_ontology() -> Graph:
     g = Graph()
     g.bind("fin", FIN)
@@ -100,12 +100,10 @@ def initialize_owl_ontology() -> Graph:
     g.bind("rdfs", RDFS)
     g.bind("xsd", XSD)
 
-    # Declare OWL Ontology
     ontology_uri = URIRef("http://example.org")
     g.add((ontology_uri, RDF.type, OWL.Ontology))
     g.add((ontology_uri, RDFS.label, Literal("Gilead Sciences Financial & Regulatory Knowledge Graph")))
 
-    # Define 5 Core OWL Classes
     classes = {
         "Company": "A publicly traded pharmaceutical firm or competitor mentioned in financial news.",
         "FinancialNews": "A financial news article or headline record.",
@@ -119,7 +117,6 @@ def initialize_owl_ontology() -> Graph:
         g.add((cls_uri, RDFS.label, Literal(cls_name)))
         g.add((cls_uri, RDFS.comment, Literal(desc)))
 
-    # Define OWL Object Properties (Relationships between entities)
     object_properties = [
         ("developsOrOffers", FIN.Company, FIN.ProductOrService),
         ("reports", FIN.FinancialNews, FIN.Event),
@@ -134,7 +131,6 @@ def initialize_owl_ontology() -> Graph:
         g.add((prop_uri, RDFS.domain, domain_cls))
         g.add((prop_uri, RDFS.range, range_cls))
 
-    # Define OWL Datatype Properties (Literals / Attributes)
     datatype_properties = [
         ("ticker", FIN.Company, XSD.string),
         ("companyName", FIN.Company, XSD.string),
@@ -162,7 +158,7 @@ EXTRACTION_PROMPT = """Extract structured entities from a Gilead Sciences (GILD)
 Return ONLY valid JSON with these exact keys:
 {
   "companies": [{"ticker": "GILD", "name": "Gilead Sciences"}],
-  "products": ["<drug or product name mentioned, e.g., Remdesivir, Truvada, Biktarvy, or General Antiviral Portfolio>"],
+  "products": ["<drug or product name mentioned, e.g., Remdesivir, Truvada, Biktarvy, or Antiviral Therapy>"],
   "event_type": "<one of: FDA_Approval, Clinical_Trial, Generic_Competition, Patent_Legal, Pricing_Commercial, Earnings_Guidance>",
   "event_description": "<short 5-10 word factual summary grounded strictly in the headline>"
 }
@@ -213,6 +209,52 @@ def impact_direction_label(iis: int) -> str:
 # 5. Populate Knowledge Graph with RDF Triples & Visualize
 # ------------------------------------------------------------
 
+def visualize_kg(g: Graph, output_path: str):
+    nx_g = nx.DiGraph()
+    color_map = {
+        "Company": "#4C78A8",
+        "ProductOrService": "#54A24B",
+        "Event": "#F58518",
+        "FinancialNews": "#B279A2",
+        "MarketImpact": "#E45756",
+    }
+
+    node_types = {}
+    for s, _, o in g.triples((None, RDF.type, None)):
+        cls_name = str(o).split("#")[-1]
+        if cls_name in color_map:
+            node_id = str(s).split("#")[-1]
+            node_types[node_id] = cls_name
+            nx_g.add_node(node_id)
+
+    for s, p, o in g:
+        if str(p).startswith(str(FIN)) and isinstance(o, URIRef):
+            u = str(s).split("#")[-1]
+            v = str(o).split("#")[-1]
+            if u in node_types and v in node_types:
+                nx_g.add_edge(u, v, label=str(p).split("#")[-1])
+
+    plt.figure(figsize=(15, 11))
+    pos = nx.spring_layout(nx_g, k=0.65, seed=42)
+    colors = [color_map[node_types[n]] for n in nx_g.nodes()]
+
+    nx.draw_networkx_nodes(nx_g, pos, node_color=colors, node_size=650, alpha=0.92)
+    nx.draw_networkx_edges(nx_g, pos, edge_color="#888888", arrows=True, arrowsize=12, alpha=0.6)
+    nx.draw_networkx_labels(nx_g, pos, font_size=7.5, font_weight="bold")
+
+    for cls_name, hex_color in color_map.items():
+        plt.scatter([], [], c=hex_color, label=cls_name, s=120)
+
+
+
+    plt.legend(loc="upper left", title="OWL Entity Classes")
+    plt.title("Gilead Sciences (GILD) Financial Knowledge Graph", fontsize=14, fontweight="bold")
+    plt.axis("off")
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=300)
+    print(f"Saved knowledge graph visualization to: {output_path}")
+
+
 def build_and_save_kg():
     selected_df = select_gild_drug_articles(NEWS_PATH, IMPACTS_PATH, limit=NUM_ARTICLES)
     print(f"Selected {len(selected_df)} GILD drug & regulatory articles.")
@@ -226,6 +268,7 @@ def build_and_save_kg():
         headline = row["headline"]
         iis = int(row["IIS"])
 
+        print(f"Extracting entities for {art_id} ({date_str})...")
         info = extract_entities_from_headline(headline)
         extracted_records.append({
             "article_id": art_id,
@@ -239,3 +282,71 @@ def build_and_save_kg():
         news_uri = FIN[art_id]
         g.add((news_uri, RDF.type, FIN.FinancialNews))
         g.add((news_uri, RDFS.label, Literal(art_id)))
+        g.add((news_uri, FIN.headlineText, Literal(headline, datatype=XSD.string)))
+        g.add((news_uri, FIN.publishedDate, Literal(date_str, datatype=XSD.date)))
+
+        # 2. Event Instance
+        event_uri = FIN[f"Event_{idx+1:02d}"]
+        event_type = info.get("event_type", "Corporate_Development")
+        event_desc = info.get("event_description", headline[:80])
+        g.add((event_uri, RDF.type, FIN.Event))
+        g.add((event_uri, RDFS.label, Literal(f"{event_type}: {event_desc}")))
+        g.add((event_uri, FIN.eventType, Literal(event_type, datatype=XSD.string)))
+        g.add((event_uri, FIN.eventDescription, Literal(event_desc, datatype=XSD.string)))
+        g.add((news_uri, FIN.reports, event_uri))
+
+        # 3. MarketImpact Instance
+        impact_key = f"Impact_{iis:+d}".replace("+", "Pos_").replace("-", "Neg_")
+        impact_uri = FIN[impact_key]
+        g.add((impact_uri, RDF.type, FIN.MarketImpact))
+        g.add((impact_uri, RDFS.label, Literal(f"IIS {iis:+d} ({impact_direction_label(iis)})")))
+        g.add((impact_uri, FIN.iisScore, Literal(iis, datatype=XSD.integer)))
+        g.add((impact_uri, FIN.impactDirection, Literal(impact_direction_label(iis), datatype=XSD.string)))
+
+        g.add((event_uri, FIN.hasMarketImpact, impact_uri))
+        g.add((news_uri, FIN.associatedWith, impact_uri))
+
+        # 4. Company & ProductOrService Instances
+        for comp in info.get("companies", [{"ticker": "GILD", "name": "Gilead Sciences"}]):
+            ticker = slugify(comp.get("ticker", "GILD")).upper()
+            cname = comp.get("name", ticker)
+            comp_uri = FIN[f"Company_{ticker}"]
+            g.add((comp_uri, RDF.type, FIN.Company))
+            g.add((comp_uri, RDFS.label, Literal(f"{cname} ({ticker})")))
+            g.add((comp_uri, FIN.ticker, Literal(ticker, datatype=XSD.string)))
+            g.add((comp_uri, FIN.companyName, Literal(cname, datatype=XSD.string)))
+            g.add((event_uri, FIN.involves, comp_uri))
+
+        primary_comp_uri = FIN["Company_GILD"]
+        for prod in info.get("products", []):
+            prod_clean = str(prod).strip()
+            if not prod_clean:
+                continue
+            prod_uri = FIN[f"Product_{slugify(prod_clean)}"]
+            g.add((prod_uri, RDF.type, FIN.ProductOrService))
+            g.add((prod_uri, RDFS.label, Literal(prod_clean)))
+            g.add((prod_uri, FIN.productName, Literal(prod_clean, datatype=XSD.string)))
+            g.add((primary_comp_uri, FIN.developsOrOffers, prod_uri))
+            g.add((event_uri, FIN.relatesTo, prod_uri))
+
+    g.serialize(destination=OUTPUT_TTL, format="turtle")
+    val_df = pd.DataFrame(extracted_records)
+    val_df.to_csv(OUTPUT_SUBSET_CSV, index=False)
+
+    print(f"\nKnowledge graph constructed with {len(g)} RDF triples.")
+    print(f"Saved RDF/OWL graph to: {OUTPUT_TTL}")
+    print(f"Saved extracted records for validation to: {OUTPUT_SUBSET_CSV}")
+
+    print("\n=== SAMPLE RDF TRIPLES (Subject, Predicate, Object) ===")
+    sample_triples = [
+        (s, p, o) for s, p, o in g
+        if str(p).startswith(str(FIN)) and isinstance(o, URIRef)
+    ][:15]
+    for s, p, o in sample_triples:
+        print(f"({s.split('#')[-1]}, fin:{p.split('#')[-1]}, {o.split('#')[-1]})")
+
+    visualize_kg(g, OUTPUT_PLOT)
+
+
+if __name__ == "__main__":
+    build_and_save_kg()
